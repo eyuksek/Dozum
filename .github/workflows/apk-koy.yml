@@ -1,0 +1,22 @@
+name: APK dosyasini dala koy
+on:
+  push:
+    branches: [apk]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  koy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 52844501113 -R "$GITHUB_REPOSITORY" -n Dozum-apk -D /tmp/apk
+          cp /tmp/apk/app-debug.apk Dozum.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Dozum.apk
+          git commit -m "Dozum.apk (derleme 52844501113)"
+          git push
